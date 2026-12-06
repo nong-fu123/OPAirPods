@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="module_description">为 ColorOS17 接入 AIrPods 控制</string>
+    <string name="module_description">为 ColorOS 16 提供 AirPods 系统级控制扩展</string>
 </resources>
