@@ -9,8 +9,8 @@ val releaseKeystore = signingValue("KEYSTORE_PATH")?.let { rootProject.file(it) 
 if (releaseKeystore == null) logger.warn("未找到可用的签名配置（KEYSTORE_PATH），本次构建将回退到 Gradle 默认签名。")
 android {
     namespace = "com.tlsu.pods"
-    // ColorOS 16 基于 Android 16 / API 36；compileSdk 保留 37，min/target 降至 36。
-    compileSdk = 37
+    // ColorOS 16 基于 Android 16 / API 36。
+    compileSdk = 36
     ndkVersion = "29.0.14206865"
     defaultConfig {
         applicationId = "com.tlsu.pods"
