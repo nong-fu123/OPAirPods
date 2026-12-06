@@ -7,7 +7,7 @@ on:
       - cos16-adaptation
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -31,10 +31,21 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon clean assembleDebug
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: OPAirPods-ColorOS16-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: cos16-build-${{ github.run_number }}
+          name: OPAirPods ColorOS 16 Build ${{ github.run_number }}
+          body: |
+            ColorOS 16 compatibility test build.
+            Built automatically from the cos16-adaptation branch.
+            This is a debug APK and has not been fully verified on-device.
+          files: app/build/outputs/apk/debug/*.apk
+          make_latest: true
